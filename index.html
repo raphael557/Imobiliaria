@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Imobiliária</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="#inicio"><b id="marca"></b></a><nav><a href="#inicio">Início</a><a href="#imoveis">Imóveis</a><a href="#lista">Minha lista <span id="n"></span></a><a href="#contato">Contato</a></nav></header>
+<main id="v">Carregando…</main>
+<footer id="pe"></footer>
+<script>
+// ===== MUDE AQUI =====
+const NOME="Imobiliária";
+const WHATS="5500000000000"; // 55 + DDD + número
+const PLANILHA=""; // link CSV da planilha publicada
+// =====================
+let IMOVEIS=[
+ {id:"1",titulo:"Casa com quintal (exemplo)",negocio:"Venda",tipo:"Casa",preco:"350000",bairro:"Centro",quartos:"3",banheiros:"2",vagas:"2",area:"120",descricao:"Imóvel de exemplo.",fotos:"",destaque:"sim",disponivel:"sim"},
+ {id:"2",titulo:"Apartamento (exemplo)",negocio:"Aluguel",tipo:"Apartamento",preco:"1500",bairro:"Jardim",quartos:"2",banheiros:"1",vagas:"1",area:"65",descricao:"Imóvel de exemplo.",fotos:"",destaque:"sim",disponivel:"sim"}
+];
+let LISTA=[],fn="Todos",ft="Todos";
+try{LISTA=JSON.parse(localStorage.getItem("imob-lista"))||[]}catch(e){}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const sim=s=>/^s/i.test((s||"").trim());
+const preco=p=>{const n=parseFloat(String(p.preco).replace(/[^\d,]/g,"").replace(",","."));return n?n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"})+(/alug/i.test(p.negocio)?"/mês":""):"Consulte"};
+const fotos=p=>(p.fotos||"").split(/[\s|;]+/).filter(Boolean).map(u=>{const m=u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=)([\w-]+)/);return m?"https://drive.google.com/thumbnail?id="+m[1]+"&sz=w1200":u});
+const img=(u,x="")=>u?`<img class="ph" src="${esc(u)}" alt="Foto do imóvel" ${x}>`:`<div class="ph" ${x}></div>`;
+const info=p=>[p.bairro,p.quartos&&p.quartos+" quartos",p.area&&p.area+" m²"].filter(Boolean).map(esc).join(" · ");
+const wa=t=>"https://wa.me/"+WHATS+"?text="+encodeURIComponent(t);
+const zap=(t,l)=>`<a class="btn" target="_blank" rel="noopener" href="${esc(wa(t))}">${l}</a>`;
+const livres=()=>IMOVEIS.filter(p=>sim(p.disponivel));
+const cards=a=>a.length?'<div class="grid">'+a.map(p=>`<a class="card" href="#imovel-${esc(p.id)}">${img(fotos(p)[0])}<div><b>${esc(p.titulo)}</b><p class="meta">${esc(p.negocio)} · ${info(p)}</p><b>${preco(p)}</b></div></a>`).join("")+"</div>":"<p>Nenhum imóvel aqui no momento.</p>";
+const chips=(vals,at,k)=>["Todos",...new Set(vals)].map(v=>`<button class="btn chip ${v===at?"":"alt"}" data-${k}="${esc(v)}">${esc(v)}</button>`).join("");
+function toggle(id){
+ LISTA=LISTA.includes(id)?LISTA.filter(x=>x!==id):[...LISTA,id];
+ try{localStorage.setItem("imob-lista",JSON.stringify(LISTA))}catch(e){}
+ render();
+}
+function render(){
+ const h=location.hash.slice(1)||"inicio",v=$("v"),L=livres();
+ const sel=L.filter(p=>LISTA.includes(p.id));
+ $("n").textContent=sel.length?"("+sel.length+")":"";
+ if(h==="imoveis"){
+  v.innerHTML="<h1>Imóveis</h1><div>"+chips(L.map(p=>p.negocio),fn,"n")+"</div><div>"+chips(L.map(p=>p.tipo),ft,"t")+"</div>"+cards(L.filter(p=>(fn==="Todos"||p.negocio===fn)&&(ft==="Todos"||p.tipo===ft)));
+ }else if(h.startsWith("imovel-")){
+  const p=L.find(x=>x.id===h.slice(7));
+  if(!p){v.innerHTML='<p>Este imóvel não está mais disponível. <a href="#imoveis">Ver outros</a></p>';return}
+  const f=fotos(p);
+  v.innerHTML=img(f[0],'id="grande"')+(f.length>1?'<div class="thumbs">'+f.map(u=>`<img src="${esc(u)}" alt="Miniatura">`).join("")+"</div>":"")+
+  `<h1>${esc(p.titulo)}</h1><p class="meta">${esc(p.negocio)} · ${esc(p.tipo)} · ${info(p)}</p><p class="meta">Banheiros: ${esc(p.banheiros)||"-"} · Vagas: ${esc(p.vagas)||"-"}</p><h2>${preco(p)}</h2><p>${esc(p.descricao)}</p><button class="btn alt" id="add">${LISTA.includes(p.id)?"Tirar da lista":"Adicionar à minha lista"}</button>`+zap("Olá! Tenho interesse no imóvel: "+p.titulo+" (cód. "+p.id+")","Perguntar no WhatsApp");
+  $("add").onclick=()=>toggle(p.id);
+  v.querySelectorAll(".thumbs img").forEach(t=>t.onclick=()=>$("grande").src=t.src);
+ }else if(h==="lista"){
+  v.innerHTML="<h1>Minha lista</h1>"+(sel.length?sel.map(p=>`<div class="line"><a href="#imovel-${esc(p.id)}">${esc(p.titulo)}<br><span class="meta">${preco(p)}</span></a><button class="btn alt chip" data-x="${esc(p.id)}">Remover</button></div>`).join("")+zap("Olá! Quero saber mais sobre estes imóveis:\n\n"+sel.map((p,i)=>`${i+1}) ${p.titulo} (cód. ${p.id}) - ${preco(p)}`).join("\n")+"\n\nPodemos agendar uma visita?","Enviar pelo WhatsApp"):'<p>Sua lista está vazia. <a href="#imoveis">Ver imóveis</a></p>');
+ }else if(h==="contato"){
+  v.innerHTML="<h1>Contato</h1><p>Fale com a gente para tirar dúvidas ou agendar uma visita.</p>"+zap("Olá! Vim pelo site.","Chamar no WhatsApp");
+ }else{
+  v.innerHTML='<h1>Encontre seu próximo imóvel</h1><p>Casas e apartamentos para comprar ou alugar.</p><a class="btn" href="#imoveis">Ver imóveis</a><h2>Destaques</h2>'+cards(L.filter(p=>sim(p.destaque)).slice(0,6));
+ }
+}
+$("v").onclick=e=>{const d=e.target.dataset;if(d.n){fn=d.n;render()}if(d.t){ft=d.t;render()}if(d.x)toggle(d.x)};
+function csv(t){
+ const r=[[""]];let q=false;
+ for(let i=0;i<t.length;i++){const c=t[i],l=r[r.length-1];
+  if(q){if(c!=='"')l[l.length-1]+=c;else if(t[i+1]==='"'){l[l.length-1]+=c;i++}else q=false}
+  else if(c==='"')q=true;else if(c===",")l.push("");else if(c==="\n")r.push([""]);else if(c!=="\r")l[l.length-1]+=c}
+ const k=r.shift().map(s=>s.trim().toLowerCase());
+ return r.map(l=>Object.fromEntries(k.map((n,i)=>[n,(l[i]||"").trim()]))).filter(o=>o.id);
+}
+document.title=$("marca").textContent=NOME;
+$("pe").textContent="© "+new Date().getFullYear()+" "+NOME;
+onhashchange=()=>{render();scrollTo(0,0)};
+(PLANILHA?fetch(PLANILHA).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{IMOVEIS=csv(t);render()}):Promise.resolve(render())).catch(()=>$("v").textContent="Não foi possível carregar os imóveis. Atualize a página.");
+</script>
+</body>
+</html>
