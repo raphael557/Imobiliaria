@@ -1,6 +1,6 @@
-:root{--t:#1f2a33;--a:#1f4e6b;--l:#e3e8ec;--f:#f5f7f8;color-scheme:light}
+:root{--t:#43352a;--a:#8a6a2f;--l:#e6dacb;--f:#efe6da;--ouro:#b8964f;color-scheme:light}
 *{box-sizing:border-box;margin:0}
-body{font:15px/1.55 system-ui,sans-serif;color:var(--t);background:#fff}
+body{font:300 15px/1.7 Jost,system-ui,sans-serif;color:var(--t);background:#fffdfa}
 a{color:var(--a);text-decoration:none}
 header,main,footer{max-width:960px;margin:auto;padding:16px}
 header{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;border-bottom:1px solid var(--l)}
@@ -11,11 +11,26 @@ h2{font-size:1.15rem;margin:24px 0 12px}
 .card{display:block;color:var(--t);border:1px solid var(--l);border-radius:8px;overflow:hidden}
 .card div{padding:10px 12px}
 .ph{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--f);display:block}
-.meta{color:#5d6b76;font-size:.85rem}
+.meta{color:#7d6a58;font-size:.85rem}
 .btn{display:inline-block;background:var(--a);color:#fff;border:1px solid var(--a);border-radius:6px;padding:10px 16px;font:inherit;cursor:pointer;margin:8px 8px 0 0}
 .alt{background:#fff;color:var(--a)}
 .chip{padding:5px 12px;margin:0 6px 8px 0;font-size:.85rem}
 .thumbs{display:flex;gap:8px;overflow-x:auto;margin-top:8px}
 .thumbs img{width:72px;height:54px;object-fit:cover;border-radius:4px;cursor:pointer}
 .line{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--l);padding:12px 0}
-footer{color:#5d6b76;font-size:.85rem;margin-top:32px}
+footer{color:#7d6a58;font-size:.85rem;margin-top:32px}
+h1,h2,h3,header b{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600}
+header{align-items:center;border-color:var(--ouro)}
+header b{font-size:1.5rem;letter-spacing:.14em;text-transform:uppercase}
+nav a,.btn{text-transform:uppercase;letter-spacing:.1em;font-size:.72rem;font-weight:500}
+h1{font-size:2.1rem}h2{font-size:1.6rem;margin-top:40px;text-align:center}h3{font-size:1.25rem}
+.btn{border-radius:0;padding:12px 20px}
+.card{border-radius:0;background:#fff;transition:border-color .3s}
+.card:hover{border-color:var(--ouro)}
+.card div{padding:16px;text-align:center}
+.ph{background:linear-gradient(135deg,#efe6da,#d9c6ab)}
+.hero{text-align:center;background:var(--f);border:1px solid var(--ouro);outline:1px solid var(--ouro);outline-offset:-8px;padding:48px 24px}
+.hero h1{font-size:2.5rem;margin:8px 0 16px}
+.sobre{color:var(--a);letter-spacing:.3em;text-transform:uppercase;font-size:.72rem}
+.tres{text-align:center}.tres div{border-top:1px solid var(--ouro);padding-top:12px}
+
