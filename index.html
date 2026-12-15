@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Imobiliária</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@300;400;500&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -16,9 +17,11 @@ const NOME="Imobiliária";
 const WHATS="5500000000000"; // 55 + DDD + número
 const PLANILHA=""; // link CSV da planilha publicada
 // =====================
+const ex=(id,titulo,negocio,tipo,preco,bairro,quartos,banheiros,vagas,area,descricao)=>({id,titulo,negocio,tipo,preco,bairro,quartos,banheiros,vagas,area,descricao,fotos:"",destaque:"sim",disponivel:"sim"});
 let IMOVEIS=[
- {id:"1",titulo:"Casa com quintal (exemplo)",negocio:"Venda",tipo:"Casa",preco:"350000",bairro:"Centro",quartos:"3",banheiros:"2",vagas:"2",area:"120",descricao:"Imóvel de exemplo.",fotos:"",destaque:"sim",disponivel:"sim"},
- {id:"2",titulo:"Apartamento (exemplo)",negocio:"Aluguel",tipo:"Apartamento",preco:"1500",bairro:"Jardim",quartos:"2",banheiros:"1",vagas:"1",area:"65",descricao:"Imóvel de exemplo.",fotos:"",destaque:"sim",disponivel:"sim"}
+ ex("1","Residência Aurora (exemplo)","Venda","Casa","1850000","Alto da Serra","4","5","4","380","Sala com pé-direito duplo, área gourmet e piscina voltada para o jardim."),
+ ex("2","Cobertura Marfim (exemplo)","Venda","Cobertura","2400000","Centro","3","4","3","260","Terraço amplo, suíte principal com closet e vista aberta da cidade."),
+ ex("3","Apartamento Âmbar (exemplo)","Aluguel","Apartamento","6500","Jardins","3","3","2","145","Varanda gourmet, acabamentos em madeira clara e muita luz natural.")
 ];
 let LISTA=[],fn="Todos",ft="Todos";
 try{LISTA=JSON.parse(localStorage.getItem("imob-lista"))||[]}catch(e){}
@@ -56,12 +59,11 @@ function render(){
  }else if(h==="lista"){
   v.innerHTML="<h1>Minha lista</h1>"+(sel.length?sel.map(p=>`<div class="line"><a href="#imovel-${esc(p.id)}">${esc(p.titulo)}<br><span class="meta">${preco(p)}</span></a><button class="btn alt chip" data-x="${esc(p.id)}">Remover</button></div>`).join("")+zap("Olá! Quero saber mais sobre estes imóveis:\n\n"+sel.map((p,i)=>`${i+1}) ${p.titulo} (cód. ${p.id}) - ${preco(p)}`).join("\n")+"\n\nPodemos agendar uma visita?","Enviar pelo WhatsApp"):'<p>Sua lista está vazia. <a href="#imoveis">Ver imóveis</a></p>');
  }else if(h==="contato"){
-  v.innerHTML="<h1>Contato</h1><p>Fale com a gente para tirar dúvidas ou agendar uma visita.</p>"+zap("Olá! Vim pelo site.","Chamar no WhatsApp");
+  v.innerHTML='<h1>Vamos conversar</h1><p>Conte o que você procura: bairro, número de quartos e quanto pretende investir. A partir daí, selecionamos as opções e combinamos as visitas.</p>'+zap("Olá! Gostaria de um atendimento personalizado.","Solicitar atendimento");
  }else{
-  v.innerHTML='<h1>Encontre seu próximo imóvel</h1><p>Casas e apartamentos para comprar ou alugar.</p><a class="btn" href="#imoveis">Ver imóveis</a><h2>Destaques</h2>'+cards(L.filter(p=>sim(p.destaque)).slice(0,6));
+  v.innerHTML='<section class="hero"><p class="sobre">Curadoria imobiliária</p><h1>O endereço à altura da sua história</h1><p>Imóveis escolhidos com cuidado, para comprar ou alugar, com atendimento próximo do primeiro contato à entrega das chaves.</p><a class="btn" href="#imoveis">Conhecer a coleção</a></section><h2>Seleção em destaque</h2>'+cards(L.filter(p=>sim(p.destaque)).slice(0,6))+'<h2>Como cuidamos de você</h2><div class="grid tres">'+[["Escuta","Entendemos sua rotina, seus planos e o que não pode faltar."],["Seleção","Apresentamos apenas os imóveis que fazem sentido para você."],["Acompanhamento","Estamos ao seu lado nas visitas, na proposta e na documentação."]].map(x=>`<div><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join("")+"</div>";
  }
 }
-$("v").onclick=e=>{const d=e.target.dataset;if(d.n){fn=d.n;render()}if(d.t){ft=d.t;render()}if(d.x)toggle(d.x)};
 function csv(t){
  const r=[[""]];let q=false;
  for(let i=0;i<t.length;i++){const c=t[i],l=r[r.length-1];
