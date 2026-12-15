@@ -33,4 +33,8 @@ h1{font-size:2.1rem}h2{font-size:1.6rem;margin-top:40px;text-align:center}h3{fon
 .hero h1{font-size:2.5rem;margin:8px 0 16px}
 .sobre{color:var(--a);letter-spacing:.3em;text-transform:uppercase;font-size:.72rem}
 .tres{text-align:center}.tres div{border-top:1px solid var(--ouro);padding-top:12px}
-
+#q{display:block;width:100%;font:inherit;font-size:16px;color:var(--t);background:#fff;border:1px solid var(--ouro);padding:12px;margin:8px 0 12px}
+nav{flex-wrap:wrap}
+.filtros{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:4px}
+select,.filtros input{width:100%;font:inherit;font-size:16px;color:var(--t);background:#fff;border:1px solid var(--l);border-radius:0;padding:10px;margin:0}
+ul{padding-left:20px;margin-bottom:12px}
