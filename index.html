@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><a href="#inicio"><b id="marca"></b></a><nav><a href="#inicio">Início</a><a href="#imoveis">Imóveis</a><a href="#sobre">Sobre</a><a href="#anuncie">Anuncie</a><a href="#lista">Minha lista <span id="n"></span></a><a href="#contato">Contato</a></nav></header>
+<header><a href="#inicio"><b id="marca"></b></a><button id="mb" aria-label="Menu" aria-haspopup="true">&#8942;<span id="b"></span></button><nav id="nav"><a href="#inicio">Início</a><a href="#imoveis">Imóveis</a><a href="#sobre">Sobre</a><a href="#anuncie">Anuncie</a><a href="#lista">Minha lista <span id="n"></span></a><a href="#contato">Contato</a></nav></header>
 <main id="v">Carregando…</main>
 <footer id="pe"></footer>
 <script>
@@ -37,7 +37,7 @@ const sim=s=>/^s/i.test((s||"").trim());
 const num=s=>parseFloat(String(s||"").replace(/[^\d,]/g,"").replace(",","."))||0;
 const reais=n=>n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 const preco=p=>{const n=num(p.preco);return n?reais(n)+(/alug/i.test(p.negocio)?"/mês":""):"Consulte"};
-const fotos=p=>(p.fotos||"").split(/[\s|;]+/).filter(Boolean).map(u=>{const m=u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=)([\w-]+)/);return m?"https://drive.google.com/thumbnail?id="+m[1]+"&sz=w1200":u});
+const fotos=p=>(p.fotos||"").split(/[\s|;]+/).filter(Boolean).map(u=>{const m=u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]+)/);return m?"https://drive.google.com/thumbnail?id="+m[1]+"&sz=w1200":u});
 const img=(u,x="")=>u?`<img class="ph" src="${esc(u)}" alt="Foto do imóvel" ${x}>`:`<div class="ph" ${x}></div>`;
 const info=p=>[p.bairro,p.quartos&&p.quartos+" quartos",p.area&&p.area+" m²"].filter(Boolean).map(esc).join(" · ");
 const wa=t=>"https://wa.me/"+WHATS+"?text="+encodeURIComponent(t);
@@ -72,7 +72,7 @@ function toggle(id){
 function render(){
  const h=location.hash.slice(1)||"inicio",v=$("v"),L=livres();
  const sel=L.filter(p=>LISTA.includes(p.id));
- $("n").textContent=sel.length?"("+sel.length+")":"";
+ $("n").textContent=sel.length?"("+sel.length+")":"";$("b").textContent=sel.length||"";
  if(h==="imoveis"){
   v.innerHTML="<h1>Imóveis</h1>"+filtros(L);
   v.querySelectorAll("[data-f]").forEach(c=>c.oninput=()=>{F[c.dataset.f]=c.value;filtrar(L)});
@@ -86,11 +86,17 @@ function render(){
   const p=L.find(x=>x.id===h.slice(7));
   if(!p){v.innerHTML='<p>Este imóvel não está mais disponível. <a href="#imoveis">Ver outros</a></p>';return}
   const f=fotos(p);
-  v.innerHTML=img(f[0],'id="grande"')+(f.length>1?'<div class="thumbs">'+f.map(u=>`<img src="${esc(u)}" alt="Miniatura">`).join("")+"</div>":"")+
+  v.innerHTML=`<div class="gal">${img(f[0],'id="grande"')}${f.length>1?'<button class="seta e" id="ant" aria-label="Foto anterior">&#8249;</button><button class="seta d" id="prox" aria-label="Próxima foto">&#8250;</button><span class="cont" id="cont">1 / '+f.length+"</span>":""}</div>`+(f.length>1?'<div class="thumbs">'+f.map((u,i)=>`<img loading="lazy" class="${i?"":"on"}" src="${esc(u)}" alt="Foto ${i+1}">`).join("")+"</div>":"")+
   `<h1>${esc(p.titulo)}</h1><p class="meta">${esc(p.negocio)} · ${esc(p.tipo)} · ${info(p)}</p><p class="meta">Suítes: ${esc(p.suites)||"-"} · Banheiros: ${esc(p.banheiros)||"-"} · Vagas: ${esc(p.vagas)||"-"}</p><h2>${preco(p)}</h2><p>${esc(p.descricao)}</p>`+(p.diferenciais?"<h3>Diferenciais</h3><ul>"+p.diferenciais.split(";").map(d=>`<li>${esc(d.trim())}</li>`).join("")+"</ul>":"")+[["Condomínio (mensal)",p.condominio],["IPTU (anual)",p.iptu]].map(([t,x])=>num(x)?`<p class="meta">${t}: ${reais(num(x))}</p>`:"").join("")+`<button class="btn alt" id="share">Compartilhar imóvel</button><button class="btn alt" id="add">${LISTA.includes(p.id)?"Tirar da lista":"Adicionar à minha lista"}</button>`+zap("Olá! Tenho interesse no imóvel: "+p.titulo+" (cód. "+p.id+")","Perguntar no WhatsApp");
   $("add").onclick=()=>toggle(p.id);
   $("share").onclick=()=>partilhar(p);
-  v.querySelectorAll(".thumbs img").forEach(t=>t.onclick=()=>$("grande").src=t.src);
+  if(f.length>1){
+   let k=0,x0=0;const ts=v.querySelectorAll(".thumbs img");
+   const ir=i=>{k=(i+f.length)%f.length;$("grande").src=f[k];$("cont").textContent=(k+1)+" / "+f.length;ts.forEach((t,j)=>t.classList.toggle("on",j===k));ts[k].scrollIntoView({block:"nearest",inline:"center"});new Image().src=f[(k+1)%f.length]};
+   $("ant").onclick=()=>ir(k-1);$("prox").onclick=()=>ir(k+1);
+   ts.forEach((t,j)=>t.onclick=()=>ir(j));
+   const g=v.querySelector(".gal");g.ontouchstart=e=>x0=e.touches[0].clientX;g.ontouchend=e=>{const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>40)ir(d<0?k+1:k-1)};
+  }
  }else if(h==="lista"){
   v.innerHTML="<h1>Minha lista</h1>"+(sel.length?sel.map(p=>`<div class="line"><a href="#imovel-${esc(p.id)}">${esc(p.titulo)}<br><span class="meta">${preco(p)}</span></a><button class="btn alt chip" data-x="${esc(p.id)}">Remover</button></div>`).join("")+zap("Olá! Quero saber mais sobre estes imóveis:\n\n"+sel.map((p,i)=>`${i+1}) ${p.titulo} (cód. ${p.id}) - ${preco(p)}`).join("\n")+"\n\nPodemos agendar uma visita?","Enviar pelo WhatsApp"):'<p>Sua lista está vazia. <a href="#imoveis">Ver imóveis</a></p>');
  }else if(h==="contato"){
@@ -110,6 +116,8 @@ function csv(t){
 }
 document.title=$("marca").textContent=NOME;
 $("pe").textContent="© "+new Date().getFullYear()+" "+NOME+" · "+FONE+(CRECI?" · CRECI "+CRECI:"");
+$("mb").onclick=e=>{e.stopPropagation();$("nav").classList.toggle("aberto")};
+document.onclick=()=>$("nav").classList.remove("aberto");
 onhashchange=()=>{render();scrollTo(0,0)};
 (PLANILHA?fetch(PLANILHA).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{IMOVEIS=csv(t);render()}):Promise.resolve(render())).catch(()=>$("v").textContent="Não foi possível carregar os imóveis. Atualize a página.");
 </script>
