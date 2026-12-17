@@ -38,13 +38,6 @@ nav{flex-wrap:wrap}
 .filtros{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:4px}
 select,.filtros input{width:100%;font:inherit;font-size:16px;color:var(--t);background:#fff;border:1px solid var(--l);border-radius:0;padding:10px;margin:0}
 ul{padding-left:20px;margin-bottom:12px}
-header{position:relative;flex-wrap:nowrap}
-nav{display:none;position:absolute;right:16px;top:100%;flex-direction:column;gap:0;background:#fff;border:1px solid var(--ouro);z-index:5;min-width:190px}
-nav.aberto{display:flex}
-nav a{padding:13px 18px;border-bottom:1px solid var(--l)}nav a:last-child{border:0}
-#mb{background:none;border:1px solid var(--ouro);color:var(--a);font-size:1.5rem;line-height:1;width:44px;height:44px;cursor:pointer;position:relative}
-#b{position:absolute;top:-6px;right:-6px;background:var(--ouro);color:#fff;font:500 .7rem/18px Jost,sans-serif;min-width:18px;border-radius:9px}
-#b:empty{display:none}
 .gal{position:relative}
 .seta{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;background:rgba(255,253,250,.85);color:var(--a);font-size:1.8rem;line-height:1;cursor:pointer}
 .seta.e{left:8px}.seta.d{right:8px}
