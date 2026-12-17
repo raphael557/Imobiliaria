@@ -5,10 +5,21 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Imobiliária</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@300;400;500&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
+<style>
+header{position:relative;display:flex;align-items:center;justify-content:space-between;flex-wrap:nowrap}
+#mb{display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;background:#8a6a2f;cursor:pointer;position:relative}
+#mb svg{fill:#fff}
+#b{position:absolute;top:-7px;right:-7px;min-width:18px;background:#fff;color:#8a6a2f;border:1px solid #b8964f;border-radius:9px;font:500 .7rem/16px sans-serif}
+#b:empty{display:none}
+nav{display:none;position:absolute;right:16px;top:100%;z-index:5;flex-direction:column;gap:0;min-width:190px;background:#fff;border:1px solid #b8964f}
+nav.aberto{display:flex}
+nav a{padding:13px 18px;border-bottom:1px solid #e6dacb;color:#8a6a2f}
+nav a:last-child{border:0}
+</style>
 </head>
 <body>
-<header><a href="#inicio"><b id="marca"></b></a><button id="mb" aria-label="Menu" aria-haspopup="true">&#8942;<span id="b"></span></button><nav id="nav"><a href="#inicio">Início</a><a href="#imoveis">Imóveis</a><a href="#sobre">Sobre</a><a href="#anuncie">Anuncie</a><a href="#lista">Minha lista <span id="n"></span></a><a href="#contato">Contato</a></nav></header>
+<header><a href="#inicio"><b id="marca"></b></a><button id="mb" aria-label="Menu" aria-haspopup="true"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="5" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="12" cy="19" r="2.2"/></svg><span id="b"></span></button><nav id="nav"><a href="#inicio">Início</a><a href="#imoveis">Imóveis</a><a href="#sobre">Sobre</a><a href="#anuncie">Anuncie</a><a href="#lista">Minha lista <span id="n"></span></a><a href="#contato">Contato</a></nav></header>
 <main id="v">Carregando…</main>
 <footer id="pe"></footer>
 <script>
