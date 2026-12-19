@@ -5,132 +5,145 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Imobiliária</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@300;400;500&display=swap">
-<link rel="stylesheet" href="style.css?v=2">
-<style>
-header{position:relative;display:flex;align-items:center;justify-content:space-between;flex-wrap:nowrap}
-#mb{display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;background:#8a6a2f;cursor:pointer;position:relative}
-#mb svg{fill:#fff}
-#b{position:absolute;top:-7px;right:-7px;min-width:18px;background:#fff;color:#8a6a2f;border:1px solid #b8964f;border-radius:9px;font:500 .7rem/16px sans-serif}
-#b:empty{display:none}
-nav{display:none;position:absolute;right:16px;top:100%;z-index:5;flex-direction:column;gap:0;min-width:190px;background:#fff;border:1px solid #b8964f}
-nav.aberto{display:flex}
-nav a{padding:13px 18px;border-bottom:1px solid #e6dacb;color:#8a6a2f}
-nav a:last-child{border:0}
-</style>
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
-<header><a href="#inicio"><b id="marca"></b></a><button id="mb" aria-label="Menu" aria-haspopup="true"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="5" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="12" cy="19" r="2.2"/></svg><span id="b"></span></button><nav id="nav"><a href="#inicio">Início</a><a href="#imoveis">Imóveis</a><a href="#sobre">Sobre</a><a href="#anuncie">Anuncie</a><a href="#lista">Minha lista <span id="n"></span></a><a href="#contato">Contato</a></nav></header>
-<main id="v">Carregando…</main>
+
+<header>
+  <a href="#inicio"><b id="marca">Imobiliária</b></a>
+  <button id="mb" aria-label="Menu" aria-haspopup="true"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="5" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="12" cy="19" r="2.2"/></svg><span id="b"></span></button>
+  <nav id="nav">
+    <a href="#inicio">Início</a>
+    <a href="#imoveis">Imóveis</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#anuncie">Anuncie</a>
+    <a href="#lista">Minha lista <span id="n"></span></a>
+    <a href="#contato">Contato</a>
+  </nav>
+</header>
+
+<main>
+  <p id="carregando">Carregando…</p>
+  <p id="erro" hidden>Não foi possível carregar os imóveis. Atualize a página.</p>
+
+  <!-- INÍCIO -->
+  <section class="pagina" id="p-inicio">
+    <div class="hero">
+      <p class="sobre">Curadoria imobiliária</p>
+      <h1>O endereço à altura da sua história</h1>
+      <p>Imóveis escolhidos com cuidado, para comprar ou alugar, com atendimento próximo do primeiro contato à entrega das chaves.</p>
+      <a class="btn" href="#imoveis">Conhecer a coleção</a>
+      <svg class="skyline" id="skyline" viewBox="0 0 400 90" aria-hidden="true"></svg>
+    </div>
+    <div class="nums">
+      <div><b id="n-total">0</b><span>Imóveis disponíveis</span></div>
+      <div><b id="n-venda">0</b><span>Para comprar</span></div>
+      <div><b id="n-aluguel">0</b><span>Para alugar</span></div>
+      <div><b id="n-bairros">0</b><span>Bairros com imóveis</span></div>
+    </div>
+    <h2>Seleção em destaque</h2>
+    <div class="grid" id="destaques"></div>
+    <h2>Como cuidamos de você</h2>
+    <div class="grid tres">
+      <div><h3>Escuta</h3><p>Entendemos sua rotina, seus planos e o que não pode faltar.</p></div>
+      <div><h3>Seleção</h3><p>Apresentamos apenas os imóveis que fazem sentido para você.</p></div>
+      <div><h3>Acompanhamento</h3><p>Estamos ao seu lado nas visitas, na proposta e na documentação.</p></div>
+    </div>
+  </section>
+
+  <!-- IMÓVEIS -->
+  <section class="pagina" id="p-imoveis">
+    <h1>Imóveis</h1>
+    <input data-f="q" type="search" id="q" placeholder="Buscar por nome, bairro ou característica" aria-label="Buscar imóveis">
+    <div class="filtros">
+      <select data-f="negocio" aria-label="Comprar ou alugar"><option value="">Comprar ou alugar</option></select>
+      <select data-f="tipo" aria-label="Tipo"><option value="">Tipo</option></select>
+      <select data-f="bairro" aria-label="Bairro"><option value="">Bairro</option></select>
+      <select data-f="quartos" aria-label="Quartos"><option value="">Quartos</option><option value="1">1+ quartos</option><option value="2">2+ quartos</option><option value="3">3+ quartos</option><option value="4">4+ quartos</option></select>
+      <select data-f="vagas" aria-label="Vagas"><option value="">Vagas</option><option value="1">1+ vagas</option><option value="2">2+ vagas</option><option value="3">3+ vagas</option><option value="4">4+ vagas</option></select>
+      <select data-f="ordem" aria-label="Ordenar"><option value="">Ordenar</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option></select>
+      <input data-f="min" type="number" min="0" placeholder="Preço mínimo" aria-label="Preço mínimo">
+      <input data-f="max" type="number" min="0" placeholder="Preço máximo" aria-label="Preço máximo">
+    </div>
+    <button class="btn alt" id="limpar">Limpar filtros</button>
+    <p class="meta" id="total"></p>
+    <div class="grid" id="res"></div>
+  </section>
+
+  <!-- PÁGINA DE CADA IMÓVEL -->
+  <section class="pagina" id="p-imovel">
+    <div id="i-dados">
+      <div class="gal" id="gal">
+        <img class="ph" id="grande" alt="Foto do imóvel">
+        <div class="ph" id="i-vazio"></div>
+        <button class="seta e" id="ant" aria-label="Foto anterior">&#8249;</button>
+        <button class="seta d" id="prox" aria-label="Próxima foto">&#8250;</button>
+        <span class="cont" id="cont"></span>
+      </div>
+      <div class="thumbs" id="thumbs"></div>
+      <h1 id="i-titulo"></h1>
+      <p class="meta" id="i-sub"></p>
+      <p class="meta" id="i-info"></p>
+      <h2 id="i-preco"></h2>
+      <p id="i-desc"></p>
+      <div id="i-dif-box"><h3>Diferenciais</h3><ul id="i-dif"></ul></div>
+      <p class="meta" id="i-cond"></p>
+      <p class="meta" id="i-iptu"></p>
+      <button class="btn alt" id="add"></button>
+      <button class="btn alt" id="share">Compartilhar imóvel</button>
+      <a class="btn" id="i-zap" target="_blank" rel="noopener">Perguntar no WhatsApp</a>
+    </div>
+    <p id="i-indisp" hidden>Este imóvel não está mais disponível. <a href="#imoveis">Ver outros</a></p>
+  </section>
+
+  <!-- MINHA LISTA -->
+  <section class="pagina" id="p-lista">
+    <h1>Minha lista</h1>
+    <div id="lista-itens"></div>
+    <p id="lista-vazia">Sua lista está vazia. <a href="#imoveis">Ver imóveis</a></p>
+    <a class="btn" id="l-zap" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
+  </section>
+
+  <!-- SOBRE -->
+  <section class="pagina" id="p-sobre">
+    <h1>Sobre nós</h1>
+    <img class="ph" id="sobre-foto" alt="Nossa equipe">
+    <p>Somos uma imobiliária de atendimento próximo, dedicada a quem procura um endereço especial. Ouvimos cada cliente, selecionamos com critério e acompanhamos cada etapa, da primeira visita à assinatura.</p>
+  </section>
+
+  <!-- ANUNCIE -->
+  <section class="pagina" id="p-anuncie">
+    <h1>Anuncie seu imóvel</h1>
+    <p>Quer vender ou alugar? Envie o endereço, o tipo do imóvel e o valor que pretende. Vamos conversar sobre a melhor forma de apresentá-lo.</p>
+    <a class="btn" id="a-zap" target="_blank" rel="noopener">Anunciar pelo WhatsApp</a>
+  </section>
+
+  <!-- CONTATO -->
+  <section class="pagina" id="p-contato">
+    <h1>Vamos conversar</h1>
+    <p>Conte o que você procura: bairro, número de quartos e quanto pretende investir. A partir daí, selecionamos as opções e combinamos as visitas.</p>
+    <a class="btn" id="c-zap" target="_blank" rel="noopener">Solicitar atendimento</a>
+    <p>WhatsApp e telefone: <a id="c-fone"></a></p>
+  </section>
+</main>
+
 <footer id="pe"></footer>
-<script>
-// ===== MUDE AQUI =====
-const NOME="Imobiliária";
-const WHATS="5511967542151"; // 55 + DDD + número
-const FONE="(11) 96754-2151";
-const CRECI=""; // número do CRECI
-const FOTO_SOBRE=""; // link da foto da página Sobre
-const PLANILHA=""; // link CSV da planilha publicada
-// =====================
-const ex=(id,titulo,negocio,tipo,preco,bairro,quartos,banheiros,vagas,area,descricao)=>({id,titulo,negocio,tipo,preco,bairro,quartos,banheiros,vagas,area,descricao,fotos:"",destaque:"sim",disponivel:"sim"});
-let IMOVEIS=[
- ex("1","Residência Aurora (exemplo)","Venda","Casa","1850000","Alto da Serra","4","5","4","380","Sala com pé-direito duplo, área gourmet e piscina voltada para o jardim."),
- ex("2","Cobertura Marfim (exemplo)","Venda","Cobertura","2400000","Centro","3","4","3","260","Terraço amplo, suíte principal com closet e vista aberta da cidade."),
- ex("3","Apartamento Âmbar (exemplo)","Aluguel","Apartamento","6500","Jardins","3","3","2","145","Varanda gourmet, acabamentos em madeira clara e muita luz natural.")
-];
-[["2","5500","1200000","Piscina;Área gourmet;Jardim"],["3","1900","8400","Terraço;Portaria 24h;Varanda gourmet"],["1","1100","2600","Varanda gourmet;Portaria 24h;Academia"]].forEach((x,i)=>{const[suites,condominio,iptu,diferenciais]=x;Object.assign(IMOVEIS[i],{suites,condominio,iptu:i?iptu:"4800",diferenciais})});
-IMOVEIS[0].condominio="";
-const vazio={q:"",negocio:"",tipo:"",bairro:"",quartos:"",vagas:"",min:"",max:"",ordem:""};
-let LISTA=[],F={...vazio};
-try{LISTA=JSON.parse(localStorage.getItem("imob-lista"))||[]}catch(e){}
-const $=id=>document.getElementById(id);
-const esc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const sim=s=>/^s/i.test((s||"").trim());
-const num=s=>parseFloat(String(s||"").replace(/[^\d,]/g,"").replace(",","."))||0;
-const reais=n=>n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
-const preco=p=>{const n=num(p.preco);return n?reais(n)+(/alug/i.test(p.negocio)?"/mês":""):"Consulte"};
-const fotos=p=>(p.fotos||"").split(/[\s|;]+/).filter(Boolean).map(u=>{const m=u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]+)/);return m?"https://drive.google.com/thumbnail?id="+m[1]+"&sz=w1200":u});
-const img=(u,x="")=>u?`<img class="ph" src="${esc(u)}" alt="Foto do imóvel" ${x}>`:`<div class="ph" ${x}></div>`;
-const info=p=>[p.bairro,p.quartos&&p.quartos+" quartos",p.area&&p.area+" m²"].filter(Boolean).map(esc).join(" · ");
-const wa=t=>"https://wa.me/"+WHATS+"?text="+encodeURIComponent(t);
-const zap=(t,l)=>`<a class="btn" target="_blank" rel="noopener" href="${esc(wa(t))}">${l}</a>`;
-const livres=()=>IMOVEIS.filter(p=>sim(p.disponivel));
-const cards=a=>a.length?'<div class="grid">'+a.map(p=>`<a class="card" href="#imovel-${esc(p.id)}">${img(fotos(p)[0])}<div><b>${esc(p.titulo)}</b><p class="meta">${esc(p.negocio)} · ${info(p)}</p><b>${preco(p)}</b></div></a>`).join("")+"</div>":"<p>Nenhum imóvel aqui no momento.</p>";
-const limpo=t=>String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
-function filtros(L){
- const sel=(k,rot,ops)=>`<select data-f="${k}" aria-label="${rot}"><option value="">${rot}</option>`+ops.map(([v,t])=>`<option value="${esc(v)}" ${F[k]===v?"selected":""}>${esc(t)}</option>`).join("")+"</select>";
- const de=k=>[...new Set(L.map(p=>p[k]).filter(Boolean))].sort().map(v=>[v,v]);
- const mais=s=>["1","2","3","4"].map(v=>[v,v+"+ "+s]);
- const cx=(k,t,tipo)=>`<input data-f="${k}" type="${tipo}" min="0" placeholder="${t}" aria-label="${t}" value="${esc(F[k])}">`;
- return cx("q","Buscar por nome, bairro ou característica","search")+'<div class="filtros">'+sel("negocio","Comprar ou alugar",de("negocio"))+sel("tipo","Tipo",de("tipo"))+sel("bairro","Bairro",de("bairro"))+sel("quartos","Quartos",mais("quartos"))+sel("vagas","Vagas",mais("vagas"))+sel("ordem","Ordenar",[["menor","Menor preço"],["maior","Maior preço"]])+cx("min","Preço mínimo","number")+cx("max","Preço máximo","number")+'</div><button class="btn alt" id="limpar">Limpar filtros</button><p class="meta" id="total"></p><div id="res"></div>';
-}
-function filtrar(L){
- const termos=limpo(F.q).split(/\s+/);
- const r=L.filter(p=>{const txt=limpo([p.titulo,p.bairro,p.tipo,p.negocio,p.descricao,p.diferenciais].join(" ")),n=num(p.preco);
-  return termos.every(t=>txt.includes(t))&&["negocio","tipo","bairro"].every(k=>!F[k]||p[k]===F[k])&&["quartos","vagas"].every(k=>!F[k]||num(p[k])>=F[k])&&(!F.min||n>=F.min)&&(!F.max||(n&&n<=F.max))});
- if(F.ordem)r.sort((a,b)=>(num(a.preco)-num(b.preco))*(F.ordem==="menor"?1:-1));
- $("total").textContent=r.length+(r.length===1?" imóvel encontrado":" imóveis encontrados");
- $("res").innerHTML=cards(r);
-}
-async function partilhar(p){
- try{if(navigator.share)await navigator.share({title:p.titulo,url:location.href});else{await navigator.clipboard.writeText(location.href);$("share").textContent="Link copiado"}}
- catch(e){if(e.name!=="AbortError")$("share").textContent="Copie o link no navegador"}
-}
-function toggle(id){
- LISTA=LISTA.includes(id)?LISTA.filter(x=>x!==id):[...LISTA,id];
- try{localStorage.setItem("imob-lista",JSON.stringify(LISTA))}catch(e){}
- render();
-}
-function render(){
- const h=location.hash.slice(1)||"inicio",v=$("v"),L=livres();
- const sel=L.filter(p=>LISTA.includes(p.id));
- $("n").textContent=sel.length?"("+sel.length+")":"";$("b").textContent=sel.length||"";
- if(h==="imoveis"){
-  v.innerHTML="<h1>Imóveis</h1>"+filtros(L);
-  v.querySelectorAll("[data-f]").forEach(c=>c.oninput=()=>{F[c.dataset.f]=c.value;filtrar(L)});
-  $("limpar").onclick=()=>{F={...vazio};render()};
-  filtrar(L);
- }else if(h==="sobre"){
-  v.innerHTML="<h1>Sobre nós</h1>"+(FOTO_SOBRE?img(FOTO_SOBRE):"")+"<p>Somos uma imobiliária de atendimento próximo, dedicada a quem procura um endereço especial. Ouvimos cada cliente, selecionamos com critério e acompanhamos cada etapa, da primeira visita à assinatura.</p>";
- }else if(h==="anuncie"){
-  v.innerHTML="<h1>Anuncie seu imóvel</h1><p>Quer vender ou alugar? Envie o endereço, o tipo do imóvel e o valor que pretende. Vamos conversar sobre a melhor forma de apresentá-lo.</p>"+zap("Olá! Quero anunciar meu imóvel.","Anunciar pelo WhatsApp");
- }else if(h.startsWith("imovel-")){
-  const p=L.find(x=>x.id===h.slice(7));
-  if(!p){v.innerHTML='<p>Este imóvel não está mais disponível. <a href="#imoveis">Ver outros</a></p>';return}
-  const f=fotos(p);
-  v.innerHTML=`<div class="gal">${img(f[0],'id="grande"')}${f.length>1?'<button class="seta e" id="ant" aria-label="Foto anterior">&#8249;</button><button class="seta d" id="prox" aria-label="Próxima foto">&#8250;</button><span class="cont" id="cont">1 / '+f.length+"</span>":""}</div>`+(f.length>1?'<div class="thumbs">'+f.map((u,i)=>`<img loading="lazy" class="${i?"":"on"}" src="${esc(u)}" alt="Foto ${i+1}">`).join("")+"</div>":"")+
-  `<h1>${esc(p.titulo)}</h1><p class="meta">${esc(p.negocio)} · ${esc(p.tipo)} · ${info(p)}</p><p class="meta">Suítes: ${esc(p.suites)||"-"} · Banheiros: ${esc(p.banheiros)||"-"} · Vagas: ${esc(p.vagas)||"-"}</p><h2>${preco(p)}</h2><p>${esc(p.descricao)}</p>`+(p.diferenciais?"<h3>Diferenciais</h3><ul>"+p.diferenciais.split(";").map(d=>`<li>${esc(d.trim())}</li>`).join("")+"</ul>":"")+[["Condomínio (mensal)",p.condominio],["IPTU (anual)",p.iptu]].map(([t,x])=>num(x)?`<p class="meta">${t}: ${reais(num(x))}</p>`:"").join("")+`<button class="btn alt" id="share">Compartilhar imóvel</button><button class="btn alt" id="add">${LISTA.includes(p.id)?"Tirar da lista":"Adicionar à minha lista"}</button>`+zap("Olá! Tenho interesse no imóvel: "+p.titulo+" (cód. "+p.id+")","Perguntar no WhatsApp");
-  $("add").onclick=()=>toggle(p.id);
-  $("share").onclick=()=>partilhar(p);
-  if(f.length>1){
-   let k=0,x0=0;const ts=v.querySelectorAll(".thumbs img");
-   const ir=i=>{k=(i+f.length)%f.length;$("grande").src=f[k];$("cont").textContent=(k+1)+" / "+f.length;ts.forEach((t,j)=>t.classList.toggle("on",j===k));ts[k].scrollIntoView({block:"nearest",inline:"center"});new Image().src=f[(k+1)%f.length]};
-   $("ant").onclick=()=>ir(k-1);$("prox").onclick=()=>ir(k+1);
-   ts.forEach((t,j)=>t.onclick=()=>ir(j));
-   const g=v.querySelector(".gal");g.ontouchstart=e=>x0=e.touches[0].clientX;g.ontouchend=e=>{const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>40)ir(d<0?k+1:k-1)};
-  }
- }else if(h==="lista"){
-  v.innerHTML="<h1>Minha lista</h1>"+(sel.length?sel.map(p=>`<div class="line"><a href="#imovel-${esc(p.id)}">${esc(p.titulo)}<br><span class="meta">${preco(p)}</span></a><button class="btn alt chip" data-x="${esc(p.id)}">Remover</button></div>`).join("")+zap("Olá! Quero saber mais sobre estes imóveis:\n\n"+sel.map((p,i)=>`${i+1}) ${p.titulo} (cód. ${p.id}) - ${preco(p)}`).join("\n")+"\n\nPodemos agendar uma visita?","Enviar pelo WhatsApp"):'<p>Sua lista está vazia. <a href="#imoveis">Ver imóveis</a></p>');
- }else if(h==="contato"){
-  v.innerHTML='<h1>Vamos conversar</h1><p>Conte o que você procura: bairro, número de quartos e quanto pretende investir. A partir daí, selecionamos as opções e combinamos as visitas.</p>'+zap("Olá! Gostaria de um atendimento personalizado.","Solicitar atendimento")+`<p>WhatsApp e telefone: <a href="tel:+${WHATS}">${FONE}</a></p>`;
- }else{
-  v.innerHTML='<section class="hero"><p class="sobre">Curadoria imobiliária</p><h1>O endereço à altura da sua história</h1><p>Imóveis escolhidos com cuidado, para comprar ou alugar, com atendimento próximo do primeiro contato à entrega das chaves.</p><a class="btn" href="#imoveis">Conhecer a coleção</a></section><h2>Seleção em destaque</h2>'+cards(L.filter(p=>sim(p.destaque)).slice(0,6))+'<h2>Como cuidamos de você</h2><div class="grid tres">'+[["Escuta","Entendemos sua rotina, seus planos e o que não pode faltar."],["Seleção","Apresentamos apenas os imóveis que fazem sentido para você."],["Acompanhamento","Estamos ao seu lado nas visitas, na proposta e na documentação."]].map(x=>`<div><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join("")+"</div>";
- }
-}
-$("v").onclick=e=>{const d=e.target.dataset;if(d.x)toggle(d.x)};
-function csv(t){
- const r=[[""]];let q=false;
- for(let i=0;i<t.length;i++){const c=t[i],l=r[r.length-1];
-  if(q){if(c!=='"')l[l.length-1]+=c;else if(t[i+1]==='"'){l[l.length-1]+=c;i++}else q=false}
-  else if(c==='"')q=true;else if(c===",")l.push("");else if(c==="\n")r.push([""]);else if(c!=="\r")l[l.length-1]+=c}
- const k=r.shift().map(s=>s.trim().toLowerCase());
- return r.map(l=>Object.fromEntries(k.map((n,i)=>[n,(l[i]||"").trim()]))).filter(o=>o.id);
-}
-document.title=$("marca").textContent=NOME;
-$("pe").textContent="© "+new Date().getFullYear()+" "+NOME+" · "+FONE+(CRECI?" · CRECI "+CRECI:"");
-$("mb").onclick=e=>{e.stopPropagation();$("nav").classList.toggle("aberto")};
-document.onclick=()=>$("nav").classList.remove("aberto");
-onhashchange=()=>{render();scrollTo(0,0)};
-(PLANILHA?fetch(PLANILHA).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{IMOVEIS=csv(t);render()}):Promise.resolve(render())).catch(()=>$("v").textContent="Não foi possível carregar os imóveis. Atualize a página.");
-</script>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<!-- Moldes que o JavaScript copia para cada imóvel -->
+<template id="t-card">
+  <a class="card">
+    <span class="tag">Novo</span>
+    <img class="ph" alt="Foto do imóvel">
+    <div class="ph sem-foto"></div>
+    <div class="info"><b class="c-titulo"></b><p class="meta c-meta"></p><b class="c-preco"></b></div>
+  </a>
+</template>
+<template id="t-linha">
+  <div class="line"><a><span class="l-titulo"></span><br><span class="meta l-preco"></span></a><button class="btn alt chip">Remover</button></div>
+</template>
+<template id="t-mini"><img loading="lazy" alt=""></template>
+
+<script src="script.js?v=6"></script>
 </body>
 </html>
