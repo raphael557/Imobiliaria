@@ -1,149 +1,120 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Imobiliária</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@300;400;500&display=swap">
-<link rel="stylesheet" href="style.css?v=6">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Vértice Imóveis — encontre seu próximo imóvel.">
+    <title>VÉRTICE | Imóveis</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
-<header>
-  <a href="#inicio"><b id="marca">Imobiliária</b></a>
-  <button id="mb" aria-label="Menu" aria-haspopup="true"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="5" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="12" cy="19" r="2.2"/></svg><span id="b"></span></button>
-  <nav id="nav">
-    <a href="#inicio">Início</a>
-    <a href="#imoveis">Imóveis</a>
-    <a href="#sobre">Sobre</a>
-    <a href="#anuncie">Anuncie</a>
-    <a href="#lista">Minha lista <span id="n"></span></a>
-    <a href="#contato">Contato</a>
-  </nav>
+<header class="header">
+    <a href="#" class="logo">VÉRTICE<span>.</span></a>
+
+    <nav class="navigation">
+        <a href="#inicio">Início</a>
+        <a href="#imoveis">Imóveis</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#contato">Contato</a>
+    </nav>
+
+    <a href="#contato" class="header-button">Fale com um corretor</a>
 </header>
 
 <main>
-  <p id="carregando">Carregando…</p>
-  <p id="erro" hidden>Não foi possível carregar os imóveis. Atualize a página.</p>
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <span class="eyebrow">IMÓVEIS SELECIONADOS</span>
+            <h1>O próximo capítulo da sua vida começa <em>aqui.</em></h1>
+            <p>Mais do que encontrar um imóvel, encontre um lugar que faça sentido para sua história.</p>
+            <a href="#imoveis" class="primary-button">Explorar imóveis ↗</a>
+        </div>
+    </section>
 
-  <!-- INÍCIO -->
-  <section class="pagina" id="p-inicio">
-    <div class="hero">
-      <p class="sobre">Curadoria imobiliária</p>
-      <h1>O endereço à altura da sua história</h1>
-      <p>Imóveis escolhidos com cuidado, para comprar ou alugar, com atendimento próximo do primeiro contato à entrega das chaves.</p>
-      <a class="btn" href="#imoveis">Conhecer a coleção</a>
-      <svg class="skyline" id="skyline" viewBox="0 0 400 90" aria-hidden="true"></svg>
-    </div>
-    <div class="nums">
-      <div><b id="n-total">0</b><span>Imóveis disponíveis</span></div>
-      <div><b id="n-venda">0</b><span>Para comprar</span></div>
-      <div><b id="n-aluguel">0</b><span>Para alugar</span></div>
-      <div><b id="n-bairros">0</b><span>Bairros com imóveis</span></div>
-    </div>
-    <h2>Seleção em destaque</h2>
-    <div class="grid" id="destaques"></div>
-    <h2>Como cuidamos de você</h2>
-    <div class="grid tres">
-      <div><h3>Escuta</h3><p>Entendemos sua rotina, seus planos e o que não pode faltar.</p></div>
-      <div><h3>Seleção</h3><p>Apresentamos apenas os imóveis que fazem sentido para você.</p></div>
-      <div><h3>Acompanhamento</h3><p>Estamos ao seu lado nas visitas, na proposta e na documentação.</p></div>
-    </div>
-  </section>
+    <section class="search-section">
+        <div class="search-box">
+            <div class="search-field">
+                <label for="search">O que você procura?</label>
+                <input id="search" type="text" placeholder="Cidade, bairro ou imóvel">
+            </div>
 
-  <!-- IMÓVEIS -->
-  <section class="pagina" id="p-imoveis">
-    <h1>Imóveis</h1>
-    <input data-f="q" type="search" id="q" placeholder="Buscar por nome, bairro ou característica" aria-label="Buscar imóveis">
-    <div class="filtros">
-      <select data-f="negocio" aria-label="Comprar ou alugar"><option value="">Comprar ou alugar</option></select>
-      <select data-f="tipo" aria-label="Tipo"><option value="">Tipo</option></select>
-      <select data-f="bairro" aria-label="Bairro"><option value="">Bairro</option></select>
-      <select data-f="quartos" aria-label="Quartos"><option value="">Quartos</option><option value="1">1+ quartos</option><option value="2">2+ quartos</option><option value="3">3+ quartos</option><option value="4">4+ quartos</option></select>
-      <select data-f="vagas" aria-label="Vagas"><option value="">Vagas</option><option value="1">1+ vagas</option><option value="2">2+ vagas</option><option value="3">3+ vagas</option><option value="4">4+ vagas</option></select>
-      <select data-f="ordem" aria-label="Ordenar"><option value="">Ordenar</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option></select>
-      <input data-f="min" type="number" min="0" placeholder="Preço mínimo" aria-label="Preço mínimo">
-      <input data-f="max" type="number" min="0" placeholder="Preço máximo" aria-label="Preço máximo">
-    </div>
-    <button class="btn alt" id="limpar">Limpar filtros</button>
-    <p class="meta" id="total"></p>
-    <div class="grid" id="res"></div>
-  </section>
+            <div class="search-field">
+                <label for="typeFilter">Tipo de imóvel</label>
+                <select id="typeFilter">
+                    <option value="">Todos</option>
+                    <option value="Casa">Casa</option>
+                    <option value="Apartamento">Apartamento</option>
+                    <option value="Cobertura">Cobertura</option>
+                </select>
+            </div>
 
-  <!-- PÁGINA DE CADA IMÓVEL -->
-  <section class="pagina" id="p-imovel">
-    <div id="i-dados">
-      <div class="gal" id="gal">
-        <img class="ph" id="grande" alt="Foto do imóvel">
-        <div class="ph" id="i-vazio"></div>
-        <button class="seta e" id="ant" aria-label="Foto anterior">&#8249;</button>
-        <button class="seta d" id="prox" aria-label="Próxima foto">&#8250;</button>
-        <span class="cont" id="cont"></span>
-      </div>
-      <div class="thumbs" id="thumbs"></div>
-      <h1 id="i-titulo"></h1>
-      <p class="meta" id="i-sub"></p>
-      <p class="meta" id="i-info"></p>
-      <h2 id="i-preco"></h2>
-      <p id="i-desc"></p>
-      <div id="i-dif-box"><h3>Diferenciais</h3><ul id="i-dif"></ul></div>
-      <p class="meta" id="i-cond"></p>
-      <p class="meta" id="i-iptu"></p>
-      <button class="btn alt" id="add"></button>
-      <button class="btn alt" id="share">Compartilhar imóvel</button>
-      <a class="btn" id="i-zap" target="_blank" rel="noopener">Perguntar no WhatsApp</a>
-    </div>
-    <p id="i-indisp" hidden>Este imóvel não está mais disponível. <a href="#imoveis">Ver outros</a></p>
-  </section>
+            <button id="searchButton" class="search-button">Buscar imóveis</button>
+        </div>
+    </section>
 
-  <!-- MINHA LISTA -->
-  <section class="pagina" id="p-lista">
-    <h1>Minha lista</h1>
-    <div id="lista-itens"></div>
-    <p id="lista-vazia">Sua lista está vazia. <a href="#imoveis">Ver imóveis</a></p>
-    <a class="btn" id="l-zap" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
-  </section>
+    <section class="properties section" id="imoveis">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">NOSSA SELEÇÃO</span>
+                <h2>Imóveis em destaque</h2>
+            </div>
+            <p>Uma seleção de oportunidades para diferentes momentos da vida.</p>
+        </div>
 
-  <!-- SOBRE -->
-  <section class="pagina" id="p-sobre">
-    <h1>Sobre nós</h1>
-    <img class="ph" id="sobre-foto" alt="Nossa equipe">
-    <p>Somos uma imobiliária de atendimento próximo, dedicada a quem procura um endereço especial. Ouvimos cada cliente, selecionamos com critério e acompanhamos cada etapa, da primeira visita à assinatura.</p>
-  </section>
+        <div class="property-grid" id="propertyGrid"></div>
+        <p class="empty-message" id="emptyMessage" hidden>Nenhum imóvel encontrado.</p>
+    </section>
 
-  <!-- ANUNCIE -->
-  <section class="pagina" id="p-anuncie">
-    <h1>Anuncie seu imóvel</h1>
-    <p>Quer vender ou alugar? Envie o endereço, o tipo do imóvel e o valor que pretende. Vamos conversar sobre a melhor forma de apresentá-lo.</p>
-    <a class="btn" id="a-zap" target="_blank" rel="noopener">Anunciar pelo WhatsApp</a>
-  </section>
+    <section class="about section" id="sobre">
+        <div class="about-image"></div>
+        <div class="about-content">
+            <span class="eyebrow">SOBRE A VÉRTICE</span>
+            <h2>Encontrar um imóvel é encontrar novas possibilidades.</h2>
+            <p>
+                Acreditamos que cada imóvel representa uma nova etapa.
+                Nosso compromisso é tornar sua busca mais simples,
+                transparente e segura.
+            </p>
+            <a href="#contato" class="text-link">Conheça nosso atendimento ↗</a>
+        </div>
+    </section>
 
-  <!-- CONTATO -->
-  <section class="pagina" id="p-contato">
-    <h1>Vamos conversar</h1>
-    <p>Conte o que você procura: bairro, número de quartos e quanto pretende investir. A partir daí, selecionamos as opções e combinamos as visitas.</p>
-    <a class="btn" id="c-zap" target="_blank" rel="noopener">Solicitar atendimento</a>
-    <p>WhatsApp e telefone: <a id="c-fone"></a></p>
-  </section>
+    <section class="contact section" id="contato">
+        <span class="eyebrow">VAMOS CONVERSAR?</span>
+        <h2>Seu próximo endereço pode estar mais perto do que imagina.</h2>
+        <p>Entre em contato e encontre o imóvel ideal para você.</p>
+        <a href="https://wa.me/5511999999999" target="_blank" class="primary-button">
+            Falar pelo WhatsApp ↗
+        </a>
+    </section>
 </main>
 
-<footer id="pe"></footer>
-<div id="toast" role="status" aria-live="polite"></div>
+<footer class="footer">
+    <a href="#" class="logo">VÉRTICE<span>.</span></a>
+    <p>© 2026 Vértice Imóveis. Todos os direitos reservados.</p>
+</footer>
 
-<!-- Moldes que o JavaScript copia para cada imóvel -->
-<template id="t-card">
-  <a class="card">
-    <span class="tag">Novo</span>
-    <img class="ph" alt="Foto do imóvel">
-    <div class="ph sem-foto"></div>
-    <div class="info"><b class="c-titulo"></b><p class="meta c-meta"></p><b class="c-preco"></b></div>
-  </a>
-</template>
-<template id="t-linha">
-  <div class="line"><a><span class="l-titulo"></span><br><span class="meta l-preco"></span></a><button class="btn alt chip">Remover</button></div>
-</template>
-<template id="t-mini"><img loading="lazy" alt=""></template>
+<div class="modal" id="propertyModal" aria-hidden="true">
+    <div class="modal-content">
+        <button class="modal-close" id="closeModal" aria-label="Fechar">×</button>
+        <img id="modalImage" src="" alt="">
+        <div class="modal-details">
+            <span class="eyebrow" id="modalType"></span>
+            <h2 id="modalTitle"></h2>
+            <p id="modalLocation"></p>
+            <h3 id="modalPrice"></h3>
+            <p id="modalDescription"></p>
+            <a id="modalContact" href="#" target="_blank" class="primary-button">
+                Tenho interesse ↗
+            </a>
+        </div>
+    </div>
+</div>
 
-<script src="script.js?v=6"></script>
+<script src="script.js"></script>
 </body>
 </html>
