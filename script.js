@@ -131,16 +131,17 @@ function filtered() {
   return list.sort(order[$('#sortSelect').value] || order.featured);
 }
 function card(p) {
-  const fav = favorites.has(p.id), badge = p.tag || (p.isNew ? 'Novo' : '');
-  return `<article class="property-card"><div class="property-image" data-open="${esc(p.id)}">${p.photos[0] ? `<img src="${esc(p.photos[0])}" alt="${esc(p.title)}" loading="lazy">` : ''}${badge ? `<span class="property-badge">${esc(badge)}</span>` : ''}<button class="favorite ${fav ? 'active' : ''}" data-favorite="${esc(p.id)}" aria-label="${fav ? 'Remover dos' : 'Adicionar aos'} favoritos">${fav ? '♥' : '♡'}</button></div><div class="property-meta"><span>${esc(p.kind)}</span><span>${dealLabel(p)}</span></div><h3>${esc(p.title)}</h3><p class="property-location">${esc(place(p))}</p><div class="property-bottom"><div><div class="property-price">${priceLabel(p)}</div><div class="property-details">${specs(p)}</div></div><button class="view-property" data-open="${esc(p.id)}">Ver detalhes ↗</button></div></article>`;
+  const fav = favorites.has(p.id), badge = p.tag || (p.isNew ? 'Novo' : ''), ph = p.photos;
+  const slides = ph.length ? `<div class="card-slides">${ph.map((u, i) => `<img src="${esc(u)}" alt="${esc(p.title)} – foto ${i + 1}" decoding="async"${i ? ' loading="lazy"' : ''}>`).join('')}</div>` : '';
+  const nav = ph.length > 1 ? `<button class="cs-btn cs-prev" data-slide="-1" type="button" aria-label="Foto anterior">‹</button><button class="cs-btn cs-next" data-slide="1" type="button" aria-label="Próxima foto">›</button><span class="cs-count">1 / ${ph.length}</span>` : '';
+  return `<article class="property-card"><div class="property-image" data-open="${esc(p.id)}">${slides}${nav}${badge ? `<span class="property-badge">${esc(badge)}</span>` : ''}<button class="favorite ${fav ? 'active' : ''}" data-favorite="${esc(p.id)}" type="button" aria-label="${fav ? 'Remover dos' : 'Adicionar aos'} favoritos">${fav ? '♥' : '♡'}</button></div><div class="property-meta"><span>${esc(p.kind)}</span><span>${dealLabel(p)}</span></div><h3>${esc(p.title)}</h3><p class="property-location">${esc(place(p))}</p><div class="property-bottom"><div><div class="property-price">${priceLabel(p)}</div><div class="property-details">${specs(p)}</div></div><button class="view-property" data-open="${esc(p.id)}">Ver detalhes ↗</button></div></article>`;
 }
 function render() {
-  const list = filtered(), n = properties.filter((p) => favorites.has(p.id)).length;
+  const list = filtered();
   $('#propertyGrid').innerHTML = list.map(card).join('');
   $('#resultCount').textContent = `${String(list.length).padStart(2, '0')} ${list.length === 1 ? 'imóvel encontrado' : 'imóveis encontrados'}`;
   $('#emptyState').hidden = list.length > 0 || !loaded;
-  $('#favFilter').textContent = `${favOnly ? '♥' : '♡'} Favoritos (${n})`;
-  $('#favSend').hidden = !n;
+  updateFavBar();
 }
 function clearFilters() {
   ['#searchText', '#advMin', '#advMax', '#advArea'].forEach((s) => $(s).value = '');
@@ -148,10 +149,26 @@ function clearFilters() {
   ['#advBeds', '#advParking'].forEach((s) => $(s).value = '');
   favOnly = false; render();
 }
+function updateFavBar() {
+  const n = properties.filter((p) => favorites.has(p.id)).length;
+  $('#favFilter').textContent = `${favOnly ? '♥' : '♡'} Favoritos (${n})`;
+  $('#favSend').hidden = !n;
+}
+function toast(t) {
+  const e = $('#toast'); e.textContent = t; e.classList.add('on');
+  clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('on'), 1800);
+}
 function toggleFav(id) {
   favorites.has(id) ? favorites.delete(id) : favorites.add(id);
   store.set('vertice-fav', [...favorites]);
-  render(); if (active) setFavButton();
+  const on = favorites.has(id);
+  $$('[data-favorite]').filter((b) => b.dataset.favorite === id).forEach((b) => {   // atualiza só o coração, sem recarregar a lista
+    b.classList.toggle('active', on); b.textContent = on ? '♥' : '♡';
+    b.setAttribute('aria-label', (on ? 'Remover dos' : 'Adicionar aos') + ' favoritos');
+    b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
+  });
+  updateFavBar(); if (favOnly) render(); if (active) setFavButton();
+  toast(on ? 'Adicionado aos favoritos ♥' : 'Removido dos favoritos');
 }
 function sendFavorites() {
   const list = properties.filter((p) => favorites.has(p.id));
@@ -230,8 +247,15 @@ $('#favSend').addEventListener('click', sendFavorites);
 $('#propertyGrid').addEventListener('click', (e) => {
   const fav = e.target.closest('[data-favorite]');
   if (fav) { toggleFav(fav.dataset.favorite); return; }
+  const sl = e.target.closest('[data-slide]');
+  if (sl) { const box = sl.parentElement.querySelector('.card-slides'); box.scrollBy({left: +sl.dataset.slide * box.clientWidth, behavior: 'smooth'}); return; }
   const open = e.target.closest('[data-open]'); if (open) openProperty(open.dataset.open);
 });
+$('#propertyGrid').addEventListener('scroll', (e) => {   // contador das fotos dentro do card
+  const s = e.target; if (!s.classList || !s.classList.contains('card-slides')) return;
+  const c = s.parentElement.querySelector('.cs-count');
+  if (c) c.textContent = `${Math.round(s.scrollLeft / s.clientWidth) + 1} / ${s.children.length}`;
+}, true);
 $('#similarList').addEventListener('click', (e) => { const o = e.target.closest('[data-open]'); if (o) openProperty(o.dataset.open); });
 $('#gThumbs').addEventListener('click', (e) => { const t = e.target.closest('[data-photo]'); if (t) showPhoto(+t.dataset.photo); });
 $('#gPrev').addEventListener('click', () => showPhoto(gal - 1));
