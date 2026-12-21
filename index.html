@@ -4,19 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#17231f">
-  <meta name="description" content="Encontre imóveis selecionados para viver bem. Curadoria, transparência e atendimento próximo em cada etapa.">
-  <title>Vértice — Imóveis com outro ponto de vista</title>
+  <meta name="description" content="Imobiliária: compra, venda e aluguel de imóveis. Veja os imóveis disponíveis e fale pelo WhatsApp.">
+  <title>Vértice Imóveis — compra, venda e aluguel</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
-  <div class="topline"><span>CONSULTORIA IMOBILIÁRIA</span><span>SEU PRÓXIMO CAPÍTULO COMEÇA AQUI</span></div>
   <header class="header" id="topo">
     <a class="brand" href="#topo" aria-label="Vértice início"><span class="brand-mark">V<span>.</span></span><span class="brand-name">VÉRTICE<small>IMÓVEIS</small></span></a>
     <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
-    <nav class="nav"><a href="#imoveis">Imóveis</a><a href="#experiencia">Nossa essência</a><a href="#vender">Quero anunciar</a><a href="#contato">Contato</a></nav>
+    <nav class="nav"><a href="#imoveis">Imóveis</a><a href="#vender">Quero anunciar</a><a href="#contato">Contato</a></nav>
     <a class="header-cta" href="#contato">Fale com um especialista <span>↗</span></a>
   </header>
 
@@ -24,17 +23,15 @@
     <section class="hero">
       <div class="hero-photo"></div><div class="hero-shade"></div>
       <div class="hero-content">
-        <p class="eyebrow light">MAIS QUE UM ENDEREÇO. UM NOVO OLHAR.</p>
-        <h1>O lugar certo<br>muda <em>tudo.</em></h1>
-        <p class="hero-copy">Espaços que combinam com a vida que você quer construir. Descubra uma seleção feita com intenção.</p>
-        <a class="button button-light" href="#imoveis">Explorar imóveis <span>↗</span></a>
+        <p class="eyebrow light">IMOBILIÁRIA</p>
+        <h1>Compra, venda e<br><em>aluguel</em> de imóveis.</h1>
+        <p class="hero-copy">Veja os imóveis disponíveis ou anuncie o seu conosco.</p>
+        <a class="button button-light" href="#imoveis">Ver imóveis <span>↗</span></a>
       </div>
-      <div class="hero-note"><span class="note-line"></span><span>CURADORIA<br>COM PROPÓSITO</span></div>
-      <div class="hero-index">01 <span>/</span> 03</div>
-    </section>
+      </section>
 
     <section class="search-wrap" aria-label="Busca de imóveis">
-      <div class="search-heading"><span class="eyebrow">ENCONTRE SEU LUGAR</span><span class="search-caption">Uma boa escolha começa com a busca certa.</span></div>
+      <div class="search-heading"><span class="eyebrow">ENCONTRE SEU LUGAR</span></div>
       <form class="search-panel" id="searchForm">
         <label class="field field-wide"><span>O que você procura?</span><input id="searchText" type="search" placeholder="Bairro, cidade ou palavra-chave"></label>
         <label class="field"><span>Negócio</span><select id="searchType"><option value="todos">Comprar ou alugar</option><option value="venda">Comprar</option><option value="aluguel">Alugar</option></select></label>
@@ -52,7 +49,7 @@
     </section>
 
     <section class="section featured" id="imoveis">
-      <div class="section-head"><div><p class="eyebrow">SELEÇÃO VÉRTICE</p><h2>Imóveis que merecem<br><em>ser descobertos.</em></h2></div><p class="section-intro">Não acreditamos em excesso de opções. Acreditamos em escolhas melhores — e em encontrar aquela que faz sentido para você.</p></div>
+      <div class="section-head"><div><h2>Imóveis <em>disponíveis</em></h2></div></div>
       <div class="listing-toolbar"><span id="resultCount">03 imóveis selecionados</span><div class="toolbar-actions"><button class="text-button" id="favFilter" type="button">♡ Favoritos (0)</button><button class="text-button" id="favSend" type="button" hidden>Enviar favoritos ↗</button></div><label class="sort-label">Ordenar por <select id="sortSelect"><option value="featured">Destaques</option><option value="price-asc">Menor preço</option><option value="price-desc">Maior preço</option><option value="area-desc">Maior área</option></select></label></div>
       <p class="status-msg" id="statusMsg" hidden></p>
       <div class="property-grid" id="propertyGrid"></div>
@@ -60,21 +57,18 @@
       <p class="demo-note" id="syncNote">Imagens e imóveis demonstrativos. Substitua pelos anúncios reais antes de publicar.</p>
     </section>
 
-    <section class="manifesto" id="experiencia"><div class="manifesto-image"></div><div class="manifesto-content"><p class="eyebrow light">A EXPERIÊNCIA VÉRTICE</p><h2>O imóvel é importante.<br><em>A jornada também.</em></h2><p>Comprar, vender ou alugar envolve planos, expectativas e decisões importantes. Nosso trabalho é tornar cada etapa mais clara, humana e segura.</p><a class="line-link" href="#contato">Conheça nosso jeito de fazer <span>↗</span></a><div class="manifesto-number">02 <span>/ 03</span></div></div></section>
+    <section class="owner" id="vender"><div><h2>Quer vender ou <em>alugar</em> seu imóvel?</h2><a class="button button-light" href="#contato">Quero anunciar <span>↗</span></a></div></section>
 
-    <section class="section steps"><div class="section-head"><div><p class="eyebrow">SEM COMPLICAÇÃO</p><h2>Da primeira conversa<br><em>à chave na mão.</em></h2></div><p class="section-intro">Presença, clareza e cuidado para você tomar decisões com tranquilidade.</p></div><div class="steps-grid"><article><span class="step-no">01</span><h3>A gente escuta.</h3><p>Entendemos seu momento, suas prioridades e o que realmente importa.</p></article><article><span class="step-no">02</span><h3>A gente seleciona.</h3><p>Apresentamos opções coerentes com seu objetivo, sem ruído e sem pressão.</p></article><article><span class="step-no">03</span><h3>A gente acompanha.</h3><p>Seguimos ao seu lado nas visitas, propostas e etapas da negociação.</p></article></div></section>
-
-    <section class="owner" id="vender"><div><p class="eyebrow light">SEU IMÓVEL TEM POTENCIAL</p><h2>Uma boa história<br>merece <em>ser bem contada.</em></h2><p>Quer vender ou alugar seu imóvel? Apresente seu espaço para nossa equipe e descubra como podemos ajudar.</p><a class="button button-light" href="#contato">Quero anunciar <span>↗</span></a></div><div class="owner-stamp">SEU<br>PRÓXIMO<br>PASSO<span>✳</span></div></section>
-
-    <section class="contact section" id="contato"><div><p class="eyebrow">VAMOS CONVERSAR</p><h2>O próximo endereço<br>pode começar <em>aqui.</em></h2><p class="contact-copy">Conte um pouco sobre o que você procura. Nossa equipe entra em contato para entender seu momento.</p></div><form class="contact-form" id="contactForm"><label>Seu nome<input id="clientName" required placeholder="Como podemos chamar você?"></label><label>O que você procura?<select id="clientNeed"><option>Quero comprar</option><option>Quero alugar</option><option>Quero anunciar meu imóvel</option><option>Quero tirar uma dúvida</option></select></label><label>Mensagem<textarea id="clientMessage" rows="3" placeholder="Região, tipo de imóvel, faixa de valor..."></textarea></label><button class="button button-dark" type="submit">Enviar pelo WhatsApp <span>↗</span></button><small>Ao enviar, você será direcionado ao WhatsApp para concluir a conversa.</small></form></section>
+    <section class="contact section" id="contato"><div><h2>Fale <em>com a gente</em></h2></div><form class="contact-form" id="contactForm"><label>Seu nome<input id="clientName" required placeholder="Como podemos chamar você?"></label><label>O que você procura?<select id="clientNeed"><option>Quero comprar</option><option>Quero alugar</option><option>Quero anunciar meu imóvel</option><option>Quero tirar uma dúvida</option></select></label><label>Mensagem<textarea id="clientMessage" rows="3" placeholder="Região, tipo de imóvel, faixa de valor..."></textarea></label><button class="button button-dark" type="submit">Enviar pelo WhatsApp <span>↗</span></button><small>Ao enviar, você será direcionado ao WhatsApp para concluir a conversa.</small></form></section>
   </main>
 
-  <footer class="footer"><a class="brand brand-footer" href="#topo"><span class="brand-mark">V<span>.</span></span><span class="brand-name">VÉRTICE<small>IMÓVEIS</small></span></a><span>Um novo ponto de vista sobre morar bem.</span><span>© <span id="year"></span> Vértice Imóveis</span><a href="#topo">Voltar ao topo ↑</a></footer>
+  <footer class="footer"><a class="brand brand-footer" href="#topo"><span class="brand-mark">V<span>.</span></span><span class="brand-name">VÉRTICE<small>IMÓVEIS</small></span></a><span>© <span id="year"></span> Vértice Imóveis</span><a href="#topo">Voltar ao topo ↑</a></footer>
   <a class="whatsapp-float" id="whatsappFloat" href="#contato" aria-label="Fale conosco pelo WhatsApp">↗</a>
+  <div id="toast" role="status" aria-live="polite"></div>
   <div class="modal" id="propertyModal" aria-hidden="true"><div class="modal-backdrop" data-close></div><div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" data-close aria-label="Fechar">×</button><div class="modal-media"><img id="modalImage" alt=""><button class="g-btn g-prev" id="gPrev" type="button" aria-label="Foto anterior">‹</button><button class="g-btn g-next" id="gNext" type="button" aria-label="Próxima foto">›</button><span class="g-count" id="gCount"></span><div class="g-thumbs" id="gThumbs"></div></div><div class="modal-info"><p class="eyebrow" id="modalTag"></p><h2 id="modalTitle"></h2><p id="modalLocation"></p><strong id="modalPrice"></strong><div class="modal-specs" id="modalSpecs"></div><p id="modalDescription"></p><ul class="modal-extras" id="modalExtras"></ul><button class="button button-dark" id="modalContact">Tenho interesse <span>↗</span></button>
         <div class="modal-actions"><button class="text-button" id="modalFav" type="button">♡ Favoritar</button><button class="text-button" id="shareBtn" type="button">Compartilhar ↗</button></div>
         <div class="visit"><span class="eyebrow">AGENDAR VISITA</span><div class="visit-row"><input type="date" id="visitDate" aria-label="Data da visita"><select id="visitTime" aria-label="Período"><option>manhã</option><option>tarde</option><option>noite</option></select><button class="button button-dark" id="visitBtn" type="button">Agendar ↗</button></div></div>
         <div class="similar" id="similar" hidden><span class="eyebrow">IMÓVEIS PARECIDOS</span><div id="similarList"></div></div></div></div></div>
-  <script src="script.js?v=2"></script>
+  <script src="script.js?v=3"></script>
 </body>
 </html>
