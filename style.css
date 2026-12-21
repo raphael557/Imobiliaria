@@ -46,3 +46,21 @@
 #toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:11px 22px;font-size:12px;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:40}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 .owner h2{margin:0 0 20px}
+
+/* cantos arredondados e cards */
+:root{--radius:14px;--radius-sm:10px}
+.button{border-radius:var(--radius-sm)}
+.search-wrap{border-radius:var(--radius)}
+.search-panel{border-radius:var(--radius-sm)}
+.property-badge,.cs-count,.g-count,#toast{border-radius:999px}
+.property-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;padding-bottom:20px;box-shadow:0 8px 24px rgba(25,37,31,.07);transition:box-shadow .3s,transform .3s}
+.property-card:hover{box-shadow:0 14px 34px rgba(25,37,31,.14);transform:translateY(-3px)}
+.property-card>:not(.property-image){padding-left:20px;padding-right:20px}
+.property-card>.property-bottom{padding-left:0;padding-right:0;margin:auto 20px 0}
+.property-location{margin-bottom:16px}
+.owner{margin:40px 5%;border-radius:var(--radius)}
+.modal-card{border-radius:var(--radius)}
+.modal-media{border-radius:var(--radius) 0 0 var(--radius);overflow:hidden}
+.g-thumbs img{border-radius:6px}
+.adv-grid,.visit-row input,.visit-row select{border-radius:var(--radius-sm)}
+@media(max-width:650px){.modal-media{border-radius:var(--radius) var(--radius) 0 0}}
