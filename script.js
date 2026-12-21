@@ -1,17 +1,19 @@
 /* =====================  CONFIGURE AQUI  ===================== */
 const CONFIG = {
   WHATSAPP: '5511967542151',  // país + DDD + número, só dígitos
-  PLANILHA: '',               // link CSV da aba "Imóveis" publicada na web (Google Planilhas)
+  ARQUIVO: 'planilha-vertice.xlsx',  // planilha Excel enviada ao repositório, na mesma pasta do index.html
+  PLANILHA: '',               // OU o link CSV do Google Planilhas (se preencher, o ARQUIVO é ignorado)
   ATUALIZAR_MIN: 5            // relê a planilha a cada X minutos (0 = desligado)
 };
 /* ============================================================ */
+const FONTE = CONFIG.PLANILHA || CONFIG.ARQUIVO;
 
 /* Imóveis de exemplo: aparecem só enquanto não há planilha ligada */
 const IMG = (id) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1000&q=85`;
 const DEMO = [
-  {id:'1',title:'Casa Jardim',kind:'Casa',deal:'venda',city:'São Paulo',district:'Alto de Pinheiros',price:1850000,area:248,beds:3,suites:2,baths:4,parking:3,condo:0,iptu:0,tag:'Escolha da curadoria',featured:true,isNew:false,photos:[IMG('1600607687920-4e2a09cf159d')],features:['Jardim','Área gourmet'],description:'Uma casa contemporânea, com ambientes integrados, luz natural e uma área externa pensada para receber. Imóvel demonstrativo para apresentação do layout.'},
-  {id:'2',title:'Apartamento Horizonte',kind:'Apartamento',deal:'aluguel',city:'São Paulo',district:'Vila Madalena',price:6800,area:112,beds:2,suites:1,baths:2,parking:2,condo:1400,iptu:0,tag:'Design e localização',featured:false,isNew:true,photos:[IMG('1600210492486-724fe5c67fb0')],features:['Varanda','Portaria 24h'],description:'Apartamento com planta inteligente, varanda e acabamentos contemporâneos, próximo a serviços e mobilidade. Imóvel demonstrativo para apresentação do layout.'},
-  {id:'3',title:'Refúgio das Árvores',kind:'Casa',deal:'venda',city:'São Paulo',district:'Morumbi',price:2390000,area:310,beds:4,suites:3,baths:5,parking:4,condo:0,iptu:0,tag:'Amplitude e privacidade',featured:true,isNew:false,photos:[IMG('1600607687939-ce8a6c25118c')],features:['Piscina','Jardim'],description:'Residência espaçosa cercada por verde, com integração entre sala, jardim e área de convivência. Imóvel demonstrativo para apresentação do layout.'}
+  {id:'1',title:'Casa Jardim',kind:'Casa',deal:'venda',city:'São Paulo',district:'Alto de Pinheiros',price:1850000,area:248,beds:3,suites:2,baths:4,parking:3,condo:0,iptu:0,tag:'Escolha da curadoria',featured:true,isNew:false,photos:[IMG('1600607687920-4e2a09cf159d')],features:['Jardim','Área gourmet'],description:'Uma casa contemporânea, com ambientes integrados, luz natural e uma área externa pensada para receber.'},
+  {id:'2',title:'Apartamento Horizonte',kind:'Apartamento',deal:'aluguel',city:'São Paulo',district:'Vila Madalena',price:6800,area:112,beds:2,suites:1,baths:2,parking:2,condo:1400,iptu:0,tag:'Design e localização',featured:false,isNew:true,photos:[IMG('1600210492486-724fe5c67fb0')],features:['Varanda','Portaria 24h'],description:'Apartamento com planta inteligente, varanda e acabamentos contemporâneos, próximo a serviços e mobilidade.'},
+  {id:'3',title:'Refúgio das Árvores',kind:'Casa',deal:'venda',city:'São Paulo',district:'Morumbi',price:2390000,area:310,beds:4,suites:3,baths:5,parking:4,condo:0,iptu:0,tag:'Amplitude e privacidade',featured:true,isNew:false,photos:[IMG('1600607687939-ce8a6c25118c')],features:['Piscina','Jardim'],description:'Residência espaçosa cercada por verde, com integração entre sala, jardim e área de convivência.'}
 ];
 
 /* ===== utilidades ===== */
@@ -52,18 +54,18 @@ function parseCSV(t) {
   return rows;
 }
 const ALIAS = {codigo:'id', nome:'title', titulo:'title', categoria:'kind', tipo:'kind', negocio:'deal', cidade:'city', bairro:'district', preco:'price', area:'area', aream:'area', aream2:'area', quartos:'beds', suites:'suites', banheiros:'baths', vagas:'parking', condominio:'condo', iptu:'iptu', etiqueta:'tag', destaque:'featured', novo:'isNew', disponivel:'available', descricao:'description', diferenciais:'features'};
-const yes = (s) => /^s/i.test(String(s || '').trim());
+const yes = (s) => /^(s|true|verdadeiro|1)/i.test(String(s || '').trim());
 const photoUrl = (u) => {
   const m = u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]+)/);
   return m ? `https://drive.google.com/thumbnail?id=${m[1]}&sz=w1400` : u;
 };
-function fromSheet(text) {
-  const rows = parseCSV(text);
+function fromRows(allRows) {
+  const rows = [...allRows];
   const head = rows.shift().map((h) => { const k = plain(h).replace(/[^a-z0-9]/g, ''); return k.startsWith('foto') ? 'foto' : ALIAS[k] || k; });
   return rows.map((r) => {
     const o = {}, photos = [];
     head.forEach((k, i) => {
-      const v = (r[i] || '').trim();
+      const v = String(r[i] ?? '').trim();
       if (k === 'foto') v.split(/[\s|]+/).filter(Boolean).forEach((u) => photos.push(photoUrl(u)));
       else o[k] = v;
     });
@@ -78,9 +80,9 @@ function fromSheet(text) {
 }
 
 /* ===== estado ===== */
-let properties = CONFIG.PLANILHA ? [] : [...DEMO];
+let properties = FONTE ? [] : [...DEMO];
 let favorites = new Set(store.get('vertice-fav', []));
-let favOnly = false, active = null, gal = 0, loaded = !CONFIG.PLANILHA, syncedAt = 0;
+let favOnly = false, active = null, gal = 0, loaded = !FONTE, syncedAt = 0;
 
 /* ===== sincronização com a planilha ===== */
 const showStatus = (t) => { const e = $('#statusMsg'); e.textContent = t; e.hidden = false; };
@@ -89,21 +91,31 @@ function applyList(list, time) {
   $('#statusMsg').hidden = true;
   fillSelect($('#searchKind'), properties.map((p) => p.kind));
   fillSelect($('#advDistrict'), properties.map((p) => p.district));
-  const note = $('#syncNote');
-  note.textContent = 'Lista atualizada em ' + new Date(time).toLocaleString('pt-BR', {day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'});
   render(); openFromHash();
 }
-async function sync() {
-  if (!CONFIG.PLANILHA) return;
-  const cache = store.get('vertice-cache', null);
-  if (cache && !loaded) applyList(fromSheet(cache.csv), cache.t);   // mostra o que já estava salvo, rápido
-  else if (!loaded) showStatus('Carregando imóveis…');
-  try {
+const SHEETJS = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
+const loadScript = (src) => new Promise((ok, fail) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = fail; document.head.append(s); });
+async function fetchRows() {
+  if (CONFIG.PLANILHA) {                                  // Google Planilhas (CSV)
     const r = await fetch(CONFIG.PLANILHA, {cache: 'no-store'});
     if (!r.ok) throw new Error(r.status);
-    const csv = await r.text();
-    store.set('vertice-cache', {t: Date.now(), csv});
-    applyList(fromSheet(csv), Date.now());
+    return parseCSV(await r.text());
+  }
+  if (!window.XLSX) await loadScript(SHEETJS);            // Excel (.xlsx) do repositório
+  const r = await fetch(`${CONFIG.ARQUIVO}?v=${Date.now()}`, {cache: 'no-store'});
+  if (!r.ok) throw new Error(r.status);
+  const wb = XLSX.read(await r.arrayBuffer(), {type: 'array'});
+  return XLSX.utils.sheet_to_json(wb.Sheets['Imóveis'] || wb.Sheets[wb.SheetNames[0]], {header: 1, defval: ''});
+}
+async function sync() {
+  if (!FONTE) return;
+  const cache = store.get('vertice-cache', null);
+  if (cache && !loaded) applyList(fromRows(cache.rows || parseCSV(cache.csv || '')), cache.t);   // mostra o que já estava salvo, rápido
+  else if (!loaded) showStatus('Carregando imóveis…');
+  try {
+    const rows = await fetchRows();
+    store.set('vertice-cache', {t: Date.now(), rows});
+    applyList(fromRows(rows), Date.now());
   } catch { if (!loaded) showStatus('Não foi possível carregar os imóveis agora. Atualize a página em instantes.'); }
 }
 
@@ -292,7 +304,7 @@ $('#clientName').value = store.get('vertice-nome', '');
 fillSelect($('#searchKind'), properties.map((p) => p.kind));
 fillSelect($('#advDistrict'), properties.map((p) => p.district));
 render(); openFromHash();
-if (CONFIG.PLANILHA) {
+if (FONTE) {
   sync();
   if (CONFIG.ATUALIZAR_MIN > 0) {
     setInterval(sync, CONFIG.ATUALIZAR_MIN * 60000);
